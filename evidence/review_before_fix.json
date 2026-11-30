@@ -1,0 +1,24 @@
+{
+  "R1_during_loading": {
+    "buttonDisabled": false,
+    "shown": "System error The catalogue could not be loaded. No decision was made. Try again later."
+  },
+  "R1_after_loading": "APPROVED A100 A4 paper pack: 5 of 40 can be picked.Remaining after pick: 35.This is a check only; the stock table is not changed.",
+  "R5_xss": {
+    "dialogOpened": false,
+    "injectedElements": 0,
+    "lastResult": "Check the input INVALID_SKU_FORMAT: Item code must be one letter and three digits, for example A100."
+  },
+  "R4_leading_zeros": "APPROVED A100 A4 paper pack: 7 of 40 can be picked.Remaining after pick: 33.This is a check only; the stock table is not changed.",
+  "R2_checkCatalogue": {
+    "ok": true
+  },
+  "R2_checkPick_B200": {
+    "decision": "APPROVED",
+    "reason": "OK",
+    "sku": "B200",
+    "stock": 5,
+    "remaining": 4,
+    "reorderLevel": 1
+  }
+}

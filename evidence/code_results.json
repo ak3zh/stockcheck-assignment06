@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-29T19:32:02.878Z",
+  "pageErrors": [],
+  "results": [
+    {
+      "id": "T1",
+      "name": "Normal request",
+      "input": "sku=\"A100\", qty=\"5\"",
+      "expected": "APPROVED Remaining after pick: 35.",
+      "observed": "APPROVED | APPROVED A100 A4 paper pack: 5 of 40 can be picked.Remaining after pick: 35.This is a check only; the stock table is not changed.",
+      "pass": true
+    },
+    {
+      "id": "T2",
+      "name": "Code with spaces and lower case",
+      "input": "sku=\" a100 \", qty=\"5\"",
+      "expected": "APPROVED Remaining after pick: 35.",
+      "observed": "APPROVED | APPROVED A100 A4 paper pack: 5 of 40 can be picked.Remaining after pick: 35.This is a check only; the stock table is not changed.",
+      "pass": true
+    },
+    {
+      "id": "T3",
+      "name": "Boundary: remaining equals reorder level",
+      "input": "sku=\"A100\", qty=\"30\"",
+      "expected": "APPROVED Remaining after pick: 10. / LOW_STOCK",
+      "observed": "APPROVED | APPROVED A100 A4 paper pack: 30 of 40 can be picked.Remaining after pick: 10.LOW_STOCK: remaining 10 is at or below the reorder level 10. Reorder soon.This is a check only; the stock table is not changed.",
+      "pass": true
+    },
+    {
+      "id": "T4",
+      "name": "Boundary: pick the whole stock",
+      "input": "sku=\"C300\", qty=\"12\"",
+      "expected": "APPROVED Remaining after pick: 0. / LOW_STOCK",
+      "observed": "APPROVED | APPROVED C300 Stapler: 12 of 12 can be picked.Remaining after pick: 0.LOW_STOCK: remaining 0 is at or below the reorder level 3. Reorder soon.This is a check only; the stock table is not changed.",
+      "pass": true
+    },
+    {
+      "id": "T5",
+      "name": "One more than stock",
+      "input": "sku=\"C300\", qty=\"13\"",
+      "expected": "REJECTED INSUFFICIENT_STOCK / Requested 13, in stock 12.",
+      "observed": "REJECTED | REJECTED INSUFFICIENT_STOCK: Not enough stock for this request.Requested 13, in stock 12.",
+      "pass": true
+    },
+    {
+      "id": "T6",
+      "name": "Discontinued item",
+      "input": "sku=\"E500\", qty=\"1\"",
+      "expected": "REJECTED DISCONTINUED",
+      "observed": "REJECTED | REJECTED DISCONTINUED: This item is discontinued and cannot be picked.",
+      "pass": true
+    },
+    {
+      "id": "T7",
+      "name": "Unknown code",
+      "input": "sku=\"Z999\", qty=\"1\"",
+      "expected": "REJECTED UNKNOWN_SKU",
+      "observed": "REJECTED | REJECTED UNKNOWN_SKU: No item with this code in the catalogue.",
+      "pass": true
+    },
+    {
+      "id": "T8",
+      "name": "Invalid code format",
+      "input": "sku=\"A1\", qty=\"1\"",
+      "expected": "Check the input INVALID_SKU_FORMAT",
+      "observed": "Check the input | Check the input INVALID_SKU_FORMAT: Item code must be one letter and three digits, for example A100.",
+      "pass": true
+    },
+    {
+      "id": "T9",
+      "name": "Quantity 0 (below minimum)",
+      "input": "sku=\"A100\", qty=\"0\"",
+      "expected": "Check the input INVALID_QUANTITY",
+      "observed": "Check the input | Check the input INVALID_QUANTITY: Quantity must be a whole number from 1 to 50.",
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "name": "Quantity 51 (above maximum)",
+      "input": "sku=\"A100\", qty=\"51\"",
+      "expected": "Check the input INVALID_QUANTITY",
+      "observed": "Check the input | Check the input INVALID_QUANTITY: Quantity must be a whole number from 1 to 50.",
+      "pass": true
+    },
+    {
+      "id": "T11",
+      "name": "Quantity 2.5 (not whole)",
+      "input": "sku=\"A100\", qty=\"2.5\"",
+      "expected": "Check the input INVALID_QUANTITY",
+      "observed": "Check the input | Check the input INVALID_QUANTITY: Quantity must be a whole number from 1 to 50.",
+      "pass": true
+    },
+    {
+      "id": "T12",
+      "name": "Both fields empty",
+      "input": "sku=\"\", qty=\"\"",
+      "expected": "Check the input EMPTY_SKU / EMPTY_QUANTITY",
+      "observed": "Check the input | Check the input EMPTY_SKU: Enter an item code.EMPTY_QUANTITY: Enter a quantity.",
+      "pass": true
+    },
+    {
+      "id": "T13",
+      "name": "Repeated check (3 times) does not change stock",
+      "input": "sku=\"A100\", qty=\"5\" x3",
+      "expected": "same APPROVED answer 3 times; A100 still 40 in the table",
+      "observed": "answers identical: true; A100 in table: 40",
+      "pass": true
+    },
+    {
+      "id": "F1",
+      "name": "Catalogue cannot be loaded (code-based only)",
+      "input": "server answers 500 for catalogue.json",
+      "expected": "System error CATALOGUE_UNAVAILABLE; no decision",
+      "observed": "System error CATALOGUE_UNAVAILABLE: The catalogue could not be loaded. No decision was made. Try again later. | Check button stays disabled",
+      "pass": true
+    }
+  ]
+}

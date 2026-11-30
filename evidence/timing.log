@@ -1,0 +1,20 @@
+code.setup.start 00:10:31
+code.setup.end 00:11:00 (folders, sample data file)
+code.impl.start 00:11:00
+code.impl.end 00:11:29
+code.test.start 00:11:29
+code.debug D1 00:11:59: 'node --test tests/' treated the folder as a file in Node 22 -> script changed to 'node --test'
+code.test.end 00:12:45 (12 unit tests + 14 UI cases pass)
+lowcode.setup.start 00:12:54
+code.review.start 00:13:00 (review pass, no edits; while waiting for Appsmith login)
+code.review.end 00:13:57 (6 candidate findings, reproduction script)
+code.fix.start 00:13:57
+code.fix.end 00:14:47 (R1-R3 fixed; 13 unit + 14 UI pass; findings re-run)
+lowcode.setup.end 00:18:57 (login done by author at ~00:17; new app created)
+lowcode.impl.start 00:18:57
+lowcode.impl.end 00:24:52 (JS object, 5 widgets, bindings, deployed)
+lowcode.test.start 00:24:52
+lowcode.debug L1 ~00:25:30-00:28:40 (approximate, between the first and the clean test run): first test run showed field labels and logic swapped. Cause: Appsmith auto-renames references when a widget is renamed; while swapping the names of the two inputs (via a temporary name) the JS object line became validate(InputQty.text, InputSku.text). Found by reading the JS object; fixed by hand.
+lowcode.debug L2 ~00:28:30: result text from an earlier check reappeared after reloading the page: storeValue() persists to browser storage by default. Fixed with storeValue(key, value, false).
+lowcode.debug L3: moving widgets by drag did not work through browser automation; layout left as Item code | button | Quantity.
+lowcode.test.end 00:30:47 (13/13 pass after fixing L1 and L2; XSS string shown as text)

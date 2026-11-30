@@ -1,0 +1,17 @@
+== SAST: dangerous sinks
+none found
+== SAST: textContent uses
+9
+== secrets
+none found
+== external URLs
+none found
+== SCA: dependencies
+dependencies: {} devDependencies: {}
+== npm audit
+npm error code ENOLOCK
+npm error audit This command requires an existing lockfile.
+npm error audit Try creating one first with: npm i --package-lock-only
+npm error audit Original error: loadVirtual requires existing shrinkwrap file
+{
+found 0 vulnerabilities
