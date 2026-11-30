@@ -1,0 +1,9 @@
+{
+  "name": "stockcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Assignment 06: pick request checker (code-based version)",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server 8080" },
+  "dependencies": {}
+}

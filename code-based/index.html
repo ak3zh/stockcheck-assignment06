@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>StockCheck: pick request checker</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main>
+    <h1>StockCheck</h1>
+    <p class="lead">Check whether a pick request can be filled from the stationery store. Fictional sample data.</p>
+    <form id="pick-form" novalidate>
+      <div class="field">
+        <label for="sku">Item code</label>
+        <input id="sku" name="sku" autocomplete="off" maxlength="20" placeholder="A100" aria-describedby="sku-error">
+        <span class="field-error" id="sku-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="qty">Quantity</label>
+        <input id="qty" name="qty" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="1–50" aria-describedby="qty-error">
+        <span class="field-error" id="qty-error" aria-live="polite"></span>
+      </div>
+      <button type="submit" id="check" disabled>Loading catalogue…</button>
+    </form>
+    <section id="result" class="result" hidden aria-live="polite">
+      <h2 id="result-title"></h2>
+      <ul id="result-lines"></ul>
+    </section>
+    <h2>Stock</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Item</th><th>In stock</th><th>Reorder level</th><th>Status</th></tr></thead>
+      <tbody id="stock-body"></tbody>
+    </table>
+  </main>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>
