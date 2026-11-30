@@ -1,0 +1,10 @@
+{
+  "note": "Fictional sample data for Assignment 06. Not a real shop.",
+  "items": [
+    { "sku": "A100", "name": "A4 paper pack", "stock": 40, "reorderLevel": 10, "active": true },
+    { "sku": "B200", "name": "Blue pens, box of 10", "stock": 6, "reorderLevel": 8, "active": true },
+    { "sku": "C300", "name": "Stapler", "stock": 12, "reorderLevel": 3, "active": true },
+    { "sku": "D400", "name": "Toner cartridge", "stock": 0, "reorderLevel": 2, "active": true },
+    { "sku": "E500", "name": "Ring binder (old model)", "stock": 25, "reorderLevel": 5, "active": false }
+  ]
+}
